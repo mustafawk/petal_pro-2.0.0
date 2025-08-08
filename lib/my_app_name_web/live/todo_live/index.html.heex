@@ -1,0 +1,53 @@
+<div class="p-6">
+  <div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">Todos</h1>
+    <.link patch={~p"/todos/new"} class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+      + New Todo
+    </.link>
+  </div>
+
+  <div class="space-y-2">
+    <%= for todo <- @todos do %>
+      <div id={"todo-#{todo.id}"} class="flex items-center justify-between border p-3 rounded shadow-sm">
+        <div class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            phx-click="toggle_done"
+            phx-value-id={todo.id}
+            checked={todo.done}
+            class="form-checkbox h-5 w-5 text-green-600"
+          />
+          <span class={if todo.done, do: "line-through text-gray-500", else: ""}>
+            <%= todo.title %>
+          </span>
+        </div>
+
+        <.link
+          phx-click={JS.push("delete", value: %{id: todo.id}) |> hide("##{DOM.id(todo)}")}
+          data-confirm="Are you sure?"
+          class="text-red-500 hover:text-red-700"
+        >
+          🗑 Delete
+        </.link>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= if @live_action == :new do %>
+   <.modal
+    :if={@live_action in [:new, :edit]}
+    id="todo-modal"
+    show
+    on_cancel={JS.patch(@navigate)}
+  >
+    <.live_component
+      module={MyAppNameWeb.TodoLive.FormComponent}
+     id={@todo.id || :new}
+      title={@page_title}
+      action={@live_action}
+      todo={@todo}
+      navigate={@navigate}
+    />
+  </.modal>
+<% end %>

@@ -1,0 +1,27 @@
+{
+  "name": "myapp_assets",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node esbuild.js",
+    "deploy": "node esbuild.js --deploy",
+    "watch": "node esbuild.js --watch"
+  },
+  "dependencies": {
+    "@alpinejs/persist": "^3.13.10",
+    "@floating-ui/dom": "^1.6.5",
+    "alpinejs": "^3.13.10",
+    "luxon": "^3.4.4",
+    "phoenix": "file:../deps/phoenix",
+    "phoenix_html": "file:../deps/phoenix_html",
+    "phoenix_live_view": "file:../deps/phoenix_live_view",
+    "tippy.js": "^6.3.7",
+    "tom-select": "^2.3.1",
+    "chart.js": "^4.4.3",
+    "chartjs-adapter-date-fns": "^3.0.0",
+    "chartjs-plugin-autocolors": "^0.2.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.12.24"
+  }
+}

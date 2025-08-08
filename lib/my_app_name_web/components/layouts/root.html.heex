@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <.head conn={@conn} />
+
+  <body class="font-sans antialiased text-gray-600 bg-white dark:text-gray-400 dark:bg-gray-950">
+    <%= @inner_content %>
+    <.link navigate={~p"/todos"} class="text-gray-700 hover:text-blue-500">
+      Todos
+    </.link>
+  </body>
+</html>
